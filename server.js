@@ -10,6 +10,9 @@ const db = require("./db");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Trust Render proxy
+app.set("trust proxy", 1);
+
 // MIDDLEWARE
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -22,6 +25,8 @@ app.use(
         saveUninitialized: false,
         cookie: {
             httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
             maxAge: 24 * 60 * 60 * 1000
         }
     })
@@ -49,12 +54,14 @@ app.get("/", (req, res) => {
 app.get("/api/test-db", async (req, res) => {
     try {
         await db.query("SELECT 1");
+
         res.json({
             success: true,
             message: "Database connected successfully!"
         });
     } catch (error) {
         console.error("Database Error:", error.message);
+
         res.status(500).json({
             success: false,
             message: "Database connection failed."
@@ -103,6 +110,7 @@ app.post("/api/register", async (req, res) => {
 
     } catch (error) {
         console.error("Registration Error:", error.message);
+
         res.status(500).json({
             message: "Registration failed. Please try again."
         });
@@ -153,6 +161,7 @@ app.post("/api/login", async (req, res) => {
 
     } catch (error) {
         console.error("Login Error:", error.message);
+
         res.status(500).json({
             message: "Login failed. Please try again."
         });
@@ -184,6 +193,7 @@ app.post("/api/posts", requireLogin, async (req, res) => {
 
     } catch (error) {
         console.error("Create Blog Error:", error.message);
+
         res.status(500).json({
             message: "Unable to publish blog."
         });
@@ -209,6 +219,7 @@ app.get("/api/posts", async (req, res) => {
 
     } catch (error) {
         console.error("Display Blogs Error:", error.message);
+
         res.status(500).json({
             message: "Unable to load blogs."
         });
@@ -257,6 +268,7 @@ app.put("/api/posts/:id", requireLogin, async (req, res) => {
 
     } catch (error) {
         console.error("Edit Blog Error:", error.message);
+
         res.status(500).json({
             message: "Unable to update blog."
         });
@@ -286,6 +298,7 @@ app.delete("/api/posts/:id", requireLogin, async (req, res) => {
 
         if (posts.length === 0) {
             await connection.rollback();
+
             return res.status(404).json({
                 message: "Blog not found or you cannot delete this blog."
             });
@@ -313,6 +326,7 @@ app.delete("/api/posts/:id", requireLogin, async (req, res) => {
         }
 
         console.error("Delete Blog Error:", error.message);
+
         res.status(500).json({
             message: "Unable to delete blog."
         });
@@ -363,6 +377,7 @@ app.post("/api/posts/:postId/comments", requireLogin, async (req, res) => {
 
     } catch (error) {
         console.error("Add Comment Error:", error.message);
+
         res.status(500).json({
             message: "Unable to add comment."
         });
@@ -397,13 +412,14 @@ app.get("/api/posts/:postId/comments", async (req, res) => {
 
     } catch (error) {
         console.error("Display Comments Error:", error.message);
+
         res.status(500).json({
             message: "Unable to load comments."
         });
     }
 });
 
-// LOGOUT API - CORRECT SERVER CODE
+// LOGOUT
 app.post("/api/logout", (req, res) => {
     console.log("Logout button request received");
 
