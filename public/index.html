@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>My Blog Platform</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="#blogs">Blogs</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+            <button onclick="logout()">Logout</button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>Welcome to My Blog Platform</h2>
+        <p>Share your thoughts, stories and ideas with the world.</p>
+        <button onclick="showBlogForm()">Create Your Blog</button>
+    </section>
+
+    <main>
+        <section id="create-blog" class="blog-form">
+            <h2>Create a New Blog</h2>
+
+            <input
+                type="text"
+                id="blogTitle"
+                placeholder="Enter blog title"
+            >
+
+            <textarea
+                id="blogContent"
+                placeholder="Write your blog here..."
+            ></textarea>
+
+            <button onclick="addBlog()">Publish Blog</button>
+        </section>
+
+        <section id="blogs">
+            <h2>Latest Blogs</h2>
+
+            <div id="blogList">
+                <p>Welcome! Your blogs will appear here.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 My Blog Platform. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
